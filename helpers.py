@@ -6,7 +6,7 @@ def min_max_scale(x):
     x_max = np.max(x, axis = 0)
     denom = x_max - x_min
     safe_denom = np.where(denom==0,1,denom)
-    return (x - x_min)/denom
+    return (x - x_min)/safe_denom
 # Test 1: Normal 2D table (3 samples, 2 features)
 data = [
     [10, 100],

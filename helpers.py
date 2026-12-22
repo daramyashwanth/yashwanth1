@@ -7,6 +7,27 @@ def min_max_scale(x):
     denom = x_max - x_min
     safe_denom = np.where(denom==0,1,denom)
     return (x - x_min)/safe_denom
+
+def train_test_split(x,y,test_size=0.2 , seed=42):
+    x = np.asarray(x)
+    y = np.asarray(y)
+    if len(x) != len(y):
+        raise ValueError("x and y must have same number of rows")
+    n = len(x)
+    test_len = int(n*test_size)
+
+    rng = np.random.default_rng(seed)
+    indices = rng.permutation(5)
+
+
+    test_idx = indices[:test_len]
+    train_idx = indices[test_len:]
+    x_train = x[train_idx]
+    x_test = x[test_idx]
+    y_train = y[train_idx]
+    y_test = y[test_idx]
+    return x_train,x_test,y_train,y_test
+    
 # Test 1: Normal 2D table (3 samples, 2 features)
 data = [
     [10, 100],
@@ -22,3 +43,10 @@ const_data = [
     [30, 5]
 ]
 print("Test 2:\n", min_max_scale(const_data))
+
+# Test 3: Check split sizes and X/y alignment
+X_sample = [[1], [2], [3], [4], [5]]
+y_sample = [10, 20, 30, 40, 50]
+X_tr, X_te, y_tr, y_te = train_test_split(X_sample, y_sample, test_size=0.4, seed=42)
+print("X_train:", X_tr.flatten(), "| y_train:", y_tr)
+print("X_test:", X_te.flatten(), "| y_test:", y_te)

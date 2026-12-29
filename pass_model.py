@@ -18,12 +18,12 @@ class passmodel:
 
     def fit(self,x_train,y_train):
         n = len(x_train)
-        for i in range(2000):
-            z = self.w*x + self.b
+        for i in range(self.iterations):
+            z = self.w*x_train + self.b
             p = 1/(1 + np.exp(-z))
-            error = p - y
+            error = p - y_train
 
-            dw = np.sum(error*x)/n
+            dw = np.sum(error*x_train)/n
             db = np.sum(error)/n
             self.w = self.w - self.alpha*dw
             self.b = self.b - self.alpha*db
@@ -34,7 +34,7 @@ if __name__ == "__main__":
     model = passmodel(alpha=0.5, iterations=2000)
     model.fit(x_train, y_train)
 
-    probs = model.predict_proba(x_test)
+    probs = model.predict_prob(x_test)
     preds = model.predict(x_test)
     accuracy = np.mean(preds == y_test)
 
